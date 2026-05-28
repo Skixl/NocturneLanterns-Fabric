@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:copper_torch",
+    "X": "minecraft:copper_nugget",
+    "D": "minecraft:daylight_detector"
+  },
+  "pattern": [
+    "XXX",
+    "X#X",
+    "XDX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nocturnelanterns:nocturne_copper_lantern"
+  }
+}

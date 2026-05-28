@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_lantern",
+  "textures": {
+    "lantern": "nocturnelanterns:block/nocturne_lantern_off"
+  }
+}

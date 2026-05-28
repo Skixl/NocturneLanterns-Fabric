@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:torch",
+    "X": "minecraft:iron_nugget",
+    "D": [
+      "minecraft:daylight_detector"
+    ]
+  },
+  "pattern": [
+    "XXX",
+    "X#X",
+    "XDX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nocturnelanterns:nocturne_lantern"
+  }
+}

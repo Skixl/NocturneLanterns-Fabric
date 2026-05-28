@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "nocturnelanterns:item/nocturne_copper_lantern"
+  }
+}
