@@ -67,7 +67,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             }
 
             void addNocturneLanternRecipe(LanternRecipeEntry entry) {
-                this.createShapeless(RecipeCategory.DECORATIONS, entry.output())
+                createShapeless(RecipeCategory.DECORATIONS, entry.output())
                         .input(entry.input())
                         .input(Items.DAYLIGHT_DETECTOR)
                         .criterion(hasItem(entry.input()), this.conditionsFromItem(entry.input()))
