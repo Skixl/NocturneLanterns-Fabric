@@ -11,12 +11,10 @@ import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-@NullMarked
 public class ModRecipeProvider extends FabricRecipeProvider {
 
     public static final String WITH_DAYLIGHT_DETECTOR = "_with_daylight_detector";
