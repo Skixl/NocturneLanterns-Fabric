@@ -6,15 +6,9 @@
     "#D#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:iron_nugget"
-    },
-    "L": {
-      "item": "minecraft:soul_torch"
-    },
-    "D": {
-      "item": "minecraft:daylight_detector"
-    }
+    "#": "minecraft:iron_nugget",
+    "L": "minecraft:soul_torch",
+    "D": "minecraft:daylight_detector"
   },
   "result": {
     "id": "nocturnelanterns:nocturne_soul_lantern"

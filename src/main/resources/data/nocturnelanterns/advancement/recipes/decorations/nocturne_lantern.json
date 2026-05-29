@@ -37,7 +37,8 @@
   ],
   "rewards": {
     "recipes": [
-      "nocturnelanterns:nocturne_lantern"
+      "nocturnelanterns:nocturne_lantern",
+      "nocturnelanterns:nocturne_lantern_with_daylight_detector"
     ]
   }
 }
