@@ -3,11 +3,9 @@ package com.skixl.nocturnelanterns.block.nocturne_lantern;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Oxidizable;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 
@@ -43,10 +41,5 @@ public class OxidizableNocturneLanternBlock extends NocturneLanternBlock impleme
     @Override
     public Oxidizable.OxidationLevel getDegradationLevel() {
         return this.oxidationLevel;
-    }
-
-    @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        super.appendProperties(builder);
     }
 }
