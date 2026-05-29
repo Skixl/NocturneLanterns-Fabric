@@ -16,22 +16,13 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 
-        // Pickaxe mineable
-        valueLookupBuilder(BlockTags.PICKAXE_MINEABLE)
+        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
                 .add(BlocksRegistry.NOCTURNE_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_SOUL_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.getAll());
+                .add(BlocksRegistry.NOCTURNE_SOUL_LANTERN);
 
-        // Lanterns
-        valueLookupBuilder(BlockTags.LANTERNS)
+        getOrCreateTagBuilder(BlockTags.PIGLIN_REPELLENTS)
                 .add(BlocksRegistry.NOCTURNE_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_SOUL_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.getAll());
-
-        valueLookupBuilder(BlockTags.PIGLIN_REPELLENTS)
-                .add(BlocksRegistry.NOCTURNE_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_SOUL_LANTERN)
-                .add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.getAll());
+                .add(BlocksRegistry.NOCTURNE_SOUL_LANTERN);
 
     }
 }

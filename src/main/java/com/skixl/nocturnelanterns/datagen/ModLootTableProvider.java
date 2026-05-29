@@ -16,13 +16,5 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
     public void generate() {
         addDrop(BlocksRegistry.NOCTURNE_LANTERN);
         addDrop(BlocksRegistry.NOCTURNE_SOUL_LANTERN);
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.unaffected());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.exposed());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathered());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.oxidized());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedExposed());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedWeathered());
-        addDrop(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedOxidized());
     }
 }

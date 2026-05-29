@@ -1,14 +1,6 @@
 {
   "values": [
     "nocturnelanterns:nocturne_lantern",
-    "nocturnelanterns:nocturne_soul_lantern",
-    "nocturnelanterns:nocturne_copper_lantern",
-    "nocturnelanterns:waxed_nocturne_copper_lantern",
-    "nocturnelanterns:exposed_nocturne_copper_lantern",
-    "nocturnelanterns:waxed_exposed_nocturne_copper_lantern",
-    "nocturnelanterns:weathered_nocturne_copper_lantern",
-    "nocturnelanterns:waxed_weathered_nocturne_copper_lantern",
-    "nocturnelanterns:oxidized_nocturne_copper_lantern",
-    "nocturnelanterns:waxed_oxidized_nocturne_copper_lantern"
+    "nocturnelanterns:nocturne_soul_lantern"
   ]
 }
