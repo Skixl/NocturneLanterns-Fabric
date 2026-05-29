@@ -24,7 +24,6 @@ public class BlocksRegistryHelper {
         return Registry.register(Registries.BLOCK, Identifier.of(NocturneLanterns.MOD_ID, name), toRegister);
     }
 
-    @SuppressWarnings("unused")
     public static Block register(
             String name,
             Function<AbstractBlock.Settings, Block> factory,

@@ -3,15 +3,15 @@
 	"id": "nocturnelanterns",
 	"version": "${version}",
 	"name": "Nocturne Lanterns",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Dynamic lanterns that turn on at night and off during the day.",
 	"authors": [
 		"Skixl"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Skixl/NocturneLanterns-Fabric"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/nocturnelanterns/icon.png",
 	"environment": "*",
 	"entrypoints": {
