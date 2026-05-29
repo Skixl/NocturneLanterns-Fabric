@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:lantern"
+      "item": "minecraft:soul_lantern"
     },
     {
       "item": "minecraft:daylight_detector"
@@ -11,6 +11,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "nocturnelanterns:nocturne_lantern"
+    "id": "nocturnelanterns:nocturne_soul_lantern"
   }
 }

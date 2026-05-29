@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_lantern": {
+    "has_soul_lantern": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:lantern"
+            "items": "minecraft:soul_lantern"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_lantern"
+      "has_soul_lantern"
     ]
   ],
   "rewards": {
