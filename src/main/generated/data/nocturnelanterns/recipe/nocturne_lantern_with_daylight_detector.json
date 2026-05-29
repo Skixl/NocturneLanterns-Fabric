@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "minecraft:lantern"
@@ -9,6 +10,7 @@
     }
   ],
   "result": {
-    "id": "nocturnelanterns:nocturne_soul_lantern"
+    "count": 1,
+    "id": "nocturnelanterns:nocturne_lantern"
   }
 }
