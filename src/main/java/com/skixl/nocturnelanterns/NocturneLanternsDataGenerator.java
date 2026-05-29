@@ -3,6 +3,7 @@ package com.skixl.nocturnelanterns;
 import com.skixl.nocturnelanterns.datagen.ModBlockTagProvider;
 import com.skixl.nocturnelanterns.datagen.ModEnglishLangProvider;
 import com.skixl.nocturnelanterns.datagen.ModLootTableProvider;
+import com.skixl.nocturnelanterns.datagen.ModRecipeProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -14,6 +15,7 @@ public class NocturneLanternsDataGenerator implements DataGeneratorEntrypoint {
 
         pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider(ModLootTableProvider::new);
+        pack.addProvider(ModRecipeProvider::new);
         pack.addProvider(ModEnglishLangProvider::new);
     }
 }

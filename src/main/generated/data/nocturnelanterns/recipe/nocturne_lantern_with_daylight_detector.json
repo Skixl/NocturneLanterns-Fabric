@@ -1,10 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     "minecraft:lantern",
     "minecraft:daylight_detector"
   ],
   "result": {
-    "id": "nocturnelanterns:nocturne_soul_lantern"
+    "count": 1,
+    "id": "nocturnelanterns:nocturne_lantern"
   }
 }

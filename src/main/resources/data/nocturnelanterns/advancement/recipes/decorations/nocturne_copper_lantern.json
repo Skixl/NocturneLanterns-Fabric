@@ -27,7 +27,14 @@
   "rewards": {
     "recipes": [
       "nocturnelanterns:nocturne_copper_lantern",
-      "nocturnelanterns:nocturne_copper_lantern_with_daylight_detector"
+      "nocturnelanterns:nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:exposed_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:weathered_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:oxidized_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:waxed_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:waxed_exposed_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:waxed_weathered_nocturne_copper_lantern_with_daylight_detector",
+      "nocturnelanterns:waxed_oxidized_nocturne_copper_lantern_with_daylight_detector"
     ]
   }
 }

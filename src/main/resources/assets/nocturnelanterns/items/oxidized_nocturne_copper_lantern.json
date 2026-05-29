@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "nocturnelanterns:block/oxidized_nocturne_copper_lantern"
+    "model": "nocturnelanterns:item/oxidized_nocturne_copper_lantern"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:waxed_weathered_copper_lantern",
+    "minecraft:daylight_detector"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nocturnelanterns:waxed_weathered_nocturne_copper_lantern"
+  }
+}
