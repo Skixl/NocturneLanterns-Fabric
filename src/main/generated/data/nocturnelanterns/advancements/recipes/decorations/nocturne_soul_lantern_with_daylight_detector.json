@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:soul_lantern"
-            ]
+            "items": "minecraft:soul_lantern"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_soul_lantern",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_soul_lantern"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:nocturne_soul_lantern_with_daylight_detector"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }
