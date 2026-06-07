@@ -5,7 +5,9 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:lantern"
+            "items": [
+              "minecraft:lantern"
+            ]
           }
         ]
       },
@@ -20,13 +22,14 @@
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_lantern"
+      "has_lantern",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:nocturne_lantern_with_daylight_detector"
     ]
-  }
+  },
+  "sends_telemetry_event": false
 }

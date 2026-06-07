@@ -37,8 +37,9 @@ public class NocturneLanternBlock extends LanternBlock {
         builder.add(LIT, WAXED);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
-    protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+    public void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
         boolean isNight = world.isNight();
         boolean lit = state.get(LIT);
 
@@ -49,6 +50,7 @@ public class NocturneLanternBlock extends LanternBlock {
         world.scheduleBlockTick(pos, this, 20);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
         super.onBlockAdded(state, world, pos, oldState, notify);
