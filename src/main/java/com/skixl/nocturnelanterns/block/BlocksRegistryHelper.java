@@ -1,50 +1,74 @@
 package com.skixl.nocturnelanterns.block;
 
 import com.skixl.nocturnelanterns.NocturneLanterns;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class BlocksRegistryHelper {
 
-    static Block registerBlock(String name, Function<AbstractBlock.Settings, Block> function) {
-        Block toRegister = function.apply(AbstractBlock.Settings.create().registryKey(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(NocturneLanterns.MOD_ID, name))));
+    private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name))));
+        registerBlockItem(name, toRegister, tooltips);
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name), toRegister);
+    }
+
+    static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
+        Block toRegister = function.apply(properties.setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name))));
         registerBlockItem(name, toRegister);
-        return Registry.register(Registries.BLOCK, Identifier.of(NocturneLanterns.MOD_ID, name), toRegister);
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name), toRegister);
     }
 
-    public static Block register(
-            String name,
-            Function<AbstractBlock.Settings, Block> factory,
-            AbstractBlock.Settings settings
-    ) {
-        return registerBlock(name, factory);
+    private static void registerBlockItem(String name, Block block, Component... tooltips) {
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name),
+                new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
+                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name)))) {
+                    @Override
+                    public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
+                        for(var component : tooltips) {
+                            builder.accept(component);
+                        }
+                        super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
+                    }
+                });
     }
 
-    static void registerBlockItem(String name, Block block) {
-        Registry.register(Registries.ITEM, Identifier.of(NocturneLanterns.MOD_ID, name),
-                new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey()
-                        .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(NocturneLanterns.MOD_ID, name)))));
+    static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name))));
+        registerBlockItem(name, toRegister);
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name), toRegister);
     }
 
-    static AbstractBlock.Settings createLanternSettings(AbstractBlock.Settings properties) {
+    private static void registerBlockItem(String name, Block block) {
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name),
+                new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
+                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, name)))));
+    }
+
+    static BlockBehaviour.Properties createLanternSettings(BlockBehaviour.Properties properties) {
         return properties
-                .mapColor(Blocks.LANTERN.getDefaultMapColor())
-                .solid()
+                .mapColor(MapColor.METAL)
+                .forceSolidOn()
                 .strength(3.5F)
-                .sounds(BlockSoundGroup.LANTERN)
-                .nonOpaque()
-                .pistonBehavior(PistonBehavior.DESTROY);
+                .sound(SoundType.LANTERN)
+                .noOcclusion()
+                .pushReaction(PushReaction.DESTROY);
     }
+
 }

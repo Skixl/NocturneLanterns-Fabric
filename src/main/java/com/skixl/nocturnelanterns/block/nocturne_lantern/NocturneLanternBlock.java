@@ -1,59 +1,58 @@
 package com.skixl.nocturnelanterns.block.nocturne_lantern;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.LanternBlock;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class NocturneLanternBlock extends LanternBlock {
 
-    public static final BooleanProperty LIT = Properties.LIT;
-    public static final BooleanProperty WAXED = BooleanProperty.of("waxed");
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    public static final BooleanProperty WAXED = BooleanProperty.create("waxed");
 
-
-    public NocturneLanternBlock(AbstractBlock.Settings settings, int maxLuminance) {
-        super(settings.luminance(state -> state.get(LIT) ? maxLuminance : 0));
-        this.setDefaultState(this.getStateManager().getDefaultState()
-                .with(LIT, false).with(HANGING, false).with(WATERLOGGED, false));
+    public NocturneLanternBlock(Properties properties, int maxLuminance) {
+        super(properties.lightLevel(state -> state.getValue(LIT) ? maxLuminance : 0));
+        registerDefaultState(this.getStateDefinition().any()
+                .setValue(LIT, false).setValue(HANGING, false).setValue(WATERLOGGED, false));
     }
 
-    public NocturneLanternBlock(AbstractBlock.Settings settings) {
-        this(settings, 15);
-        this.setDefaultState(this.getStateManager().getDefaultState()
-                .with(LIT, false).with(HANGING, false).with(WATERLOGGED, false));
+    public NocturneLanternBlock(Properties properties) {
+        this(properties, 15);
+        registerDefaultState(this.getStateDefinition().any()
+                .setValue(LIT, false).setValue(HANGING, false).setValue(WATERLOGGED, false));
     }
-
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        super.appendProperties(builder);
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
         builder.add(LIT, WAXED);
     }
 
     @Override
-    protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        boolean isNight = world.isNight();
-        boolean lit = state.get(LIT);
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        boolean isNight = level.isDarkOutside();
+        boolean lit = state.getValue(LIT);
 
         if (isNight != lit) {
-            world.setBlockState(pos, state.with(LIT, isNight), Block.NOTIFY_ALL);
+            level.setBlock(pos, state.setValue(LIT, isNight), Block.UPDATE_ALL);
         }
 
-        world.scheduleBlockTick(pos, this, 20);
+        level.scheduleTick(pos, this, 20);
     }
 
     @Override
-    public void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
-        super.onBlockAdded(state, world, pos, oldState, notify);
-        if (!world.isClient()) {
-            world.scheduleBlockTick(pos, this, 20);
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+
+        if (!level.isClientSide()) {
+            level.scheduleTick(pos, this, 20);
         }
     }
 }

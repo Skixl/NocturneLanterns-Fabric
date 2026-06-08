@@ -17,9 +17,6 @@
 		"main": [
 			"com.skixl.nocturnelanterns.NocturneLanterns"
 		],
-		"client": [
-			"com.skixl.nocturnelanterns.NocturneLanternsClient"
-		],
 		"fabric-datagen": [
 			"com.skixl.nocturnelanterns.NocturneLanternsDataGenerator"
 		]
@@ -28,9 +25,9 @@
 		"nocturnelanterns.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.17.2",
-		"minecraft": ">=1.21.9 <=1.21.11",
-		"java": ">=21",
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~26.1",
+		"java": ">=25",
 		"fabric-api": "*"
 	},
 	"suggests": {

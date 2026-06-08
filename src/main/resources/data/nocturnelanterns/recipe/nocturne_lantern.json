@@ -4,9 +4,7 @@
   "key": {
     "#": "minecraft:torch",
     "X": "minecraft:iron_nugget",
-    "D": [
-      "minecraft:daylight_detector"
-    ]
+    "D": "minecraft:daylight_detector"
   },
   "pattern": [
     "XXX",

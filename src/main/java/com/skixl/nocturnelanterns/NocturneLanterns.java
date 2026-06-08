@@ -17,7 +17,7 @@ public class NocturneLanterns implements ModInitializer {
 		BlocksRegistry.registerBlocks();
 		ModItemGroups.registerItemGroups();
 
-		OxidizableBlocksRegistry.registerCopperBlockSet(BlocksRegistry.NOCTURNE_COPPER_LANTERNS);
+		OxidizableBlocksRegistry.registerWeatheringCopperBlocks(BlocksRegistry.NOCTURNE_COPPER_LANTERNS);
 
 		LOGGER.info("Hello Fabric world!");
 	}

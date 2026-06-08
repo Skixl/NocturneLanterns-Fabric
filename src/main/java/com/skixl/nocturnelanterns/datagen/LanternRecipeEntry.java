@@ -1,10 +1,11 @@
 package com.skixl.nocturnelanterns.datagen;
 
-import net.minecraft.block.Block;
-import net.minecraft.item.ItemConvertible;
+
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 
 public record LanternRecipeEntry(
-        ItemConvertible input,
+        ItemLike input,
         Block output,
         String idName
 ) {}
