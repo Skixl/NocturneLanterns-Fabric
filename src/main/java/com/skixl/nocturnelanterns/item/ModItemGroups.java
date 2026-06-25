@@ -12,17 +12,17 @@ public class ModItemGroups {
         NocturneLanterns.LOGGER.info("Registering Item Groups for " + NocturneLanterns.MOD_ID);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
-            entries.insertAfter(Items.COPPER_LANTERN.waxedOxidized(), BlocksRegistry.NOCTURNE_LANTERN);
+            entries.insertAfter(Items.COPPER_LANTERN.waxed().oxidized(), BlocksRegistry.NOCTURNE_LANTERN);
             entries.insertAfter(BlocksRegistry.NOCTURNE_LANTERN, BlocksRegistry.NOCTURNE_SOUL_LANTERN);
 
-            entries.insertAfter(BlocksRegistry.NOCTURNE_SOUL_LANTERN, BlocksRegistry.NOCTURNE_COPPER_LANTERNS.unaffected());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.exposed());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathered());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.oxidized());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.oxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedExposed());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedExposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedWeathered());
-            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedWeathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedOxidized());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_SOUL_LANTERN, BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().unaffected());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().exposed());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().weathered());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().oxidized());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().oxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().unaffected());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().exposed());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().weathered());
+            entries.insertAfter(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().oxidized());
         });
     }
 }

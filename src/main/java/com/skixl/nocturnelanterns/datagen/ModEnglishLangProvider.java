@@ -19,13 +19,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(BlocksRegistry.NOCTURNE_LANTERN, "Nocturne Lantern");
         translationBuilder.add(BlocksRegistry.NOCTURNE_SOUL_LANTERN, "Nocturne Soul Lantern");
 
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.unaffected(), "Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.exposed(), "Exposed Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathered(), "Weathered Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.oxidized(), "Oxidized Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed(), "Waxed Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedExposed(), "Waxed Exposed Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedWeathered(), "Waxed Weathered Nocturne Copper Lantern");
-        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedOxidized(), "Waxed Oxidized Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().unaffected(), "Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().exposed(), "Exposed Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().weathered(), "Weathered Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().oxidized(), "Oxidized Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().unaffected(), "Waxed Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().exposed(), "Waxed Exposed Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().weathered(), "Waxed Weathered Nocturne Copper Lantern");
+        translationBuilder.add(BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().oxidized(), "Waxed Oxidized Nocturne Copper Lantern");
     }
 }

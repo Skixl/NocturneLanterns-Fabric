@@ -26,28 +26,28 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             new LanternRecipeEntry(Items.SOUL_LANTERN, BlocksRegistry.NOCTURNE_SOUL_LANTERN,
                     "nocturne_soul_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.unaffected(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.weathering().unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().unaffected(),
                     "nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.exposed(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.weathering().exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().exposed(),
                     "exposed_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathered(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.weathering().weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().weathered(),
                     "weathered_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.oxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.oxidized(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.weathering().oxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.weathering().oxidized(),
                     "oxidized_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxed().unaffected(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().unaffected(),
                     "waxed_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxedExposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedExposed(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxed().exposed(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().exposed(),
                     "waxed_exposed_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxedWeathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedWeathered(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxed().weathered(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().weathered(),
                     "waxed_weathered_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR),
 
-            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxedOxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxedOxidized(),
+            new LanternRecipeEntry(Blocks.COPPER_LANTERN.waxed().oxidized(), BlocksRegistry.NOCTURNE_COPPER_LANTERNS.waxed().oxidized(),
                     "waxed_oxidized_nocturne_copper_lantern" + WITH_DAYLIGHT_DETECTOR)
     );
 
