@@ -57,7 +57,7 @@ public class BlocksRegistryHelper {
     }
 
     static BlockBehaviour.Properties createLanternSettings(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.METAL).forceSolidOn().strength(3.5F).sound(SoundType.LANTERN).noOcclusion().pushReaction(PushReaction.DESTROY);
+        return properties.mapColor(MapColor.METAL).forceSolidOn().strength(3.5F).sound(SoundType.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED);
     }
 
 }

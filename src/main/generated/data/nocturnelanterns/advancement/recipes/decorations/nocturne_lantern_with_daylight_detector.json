@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nocturnelanterns:nocturne_lantern_with_daylight_detector"
+        "recipes": "nocturnelanterns:nocturne_lantern_with_daylight_detector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

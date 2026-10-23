@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nocturnelanterns:nocturne_lantern"
+        "recipes": "nocturnelanterns:nocturne_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

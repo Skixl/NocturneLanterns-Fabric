@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nocturnelanterns:waxed_nocturne_copper_lantern_with_daylight_detector"
+        "recipes": "nocturnelanterns:waxed_nocturne_copper_lantern_with_daylight_detector"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

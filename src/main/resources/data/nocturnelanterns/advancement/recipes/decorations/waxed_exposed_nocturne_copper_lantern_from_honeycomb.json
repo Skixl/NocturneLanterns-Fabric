@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nocturnelanterns:waxed_exposed_nocturne_copper_lantern_from_honeycomb"
+        "recipes": "nocturnelanterns:waxed_exposed_nocturne_copper_lantern_from_honeycomb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

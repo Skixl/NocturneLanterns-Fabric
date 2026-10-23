@@ -4,13 +4,19 @@ import com.skixl.nocturnelanterns.NocturneLanterns;
 import com.skixl.nocturnelanterns.block.BlocksRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -56,8 +62,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-        return new RecipeProvider(provider, recipeOutput) {
+    protected @NotNull RecipeProvider createRecipeProvider(HolderLookup.Provider provider, BootstrapContext<Recipe<?>> recipeContext, BootstrapContext<Advancement> advancementContext) {
+        return new RecipeProvider(recipeContext, advancementContext) {
             @Override
             public void buildRecipes() {
                 recipes.forEach(this::addNocturneLanternRecipe);
@@ -67,14 +73,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 shapeless(RecipeCategory.DECORATIONS, entry.output())
                         .requires(entry.input())
                         .requires(Items.DAYLIGHT_DETECTOR)
-                        .unlockedBy(getHasName(entry.input()), has(entry.input()))
-                        .save(recipeOutput, String.valueOf(Identifier.tryBuild(NocturneLanterns.MOD_ID, entry.idName())));
+                        .unlockedBy(getHasName(entry.input()), has(entry.input())).save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(NocturneLanterns.MOD_ID, entry.idName())));
             }
         };
     }
 
     @Override
-    public String getName() {
+    public @NotNull String getName() {
         return "NocturneLanternRecipeProvider";
     }
 }
